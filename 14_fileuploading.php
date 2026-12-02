@@ -8,10 +8,12 @@ if(isset($_POST["submit"])) {
     $file_dir = "$target_dir/$file_name";
 
     if ($file['size'] < 500 * 10^3) {
+        $allowed_file_extensions = ["png", "jpg"];
+
         $file_extension = explode(".", $file_name);
         $file_extension = strtolower(end($file_extension));
 
-        if ($file_extension == "png") {
+        if (in_array($file_extension, $allowed_file_extensions)) {
             move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], $file_dir);
         } else {
             echo "Otillåten fil-ändelse!";
