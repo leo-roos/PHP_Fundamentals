@@ -1,34 +1,20 @@
 <?php
 
-$array = [1, 5, 6, 10, 3, 25, 12, 19, 17, 2, 5];
+function first_function($number_one, $number_two) {
+    return ($number_one + $number_two) / 2;
+}
 
-print_r(array_filter($array, fn($value) => $value == 5));
-echo "<br>";
-echo "<br>";
+$second_function = function($number_one, $number_two) {
+    return ($number_one + $number_two) / 2;
+};
 
-print_r(array_map(function($value) {
-    return $value - 1 . ",99 SEK";
-}, $array));
+$third_function = fn($number_one, $number_two) => ($number_one + $number_two) / 2;
 
-echo "<br>";
-echo "<br>";
-echo "<br>";
-print_r(array_filter($array, fn($value) => $value > 5));
-echo "<br>";
+echo first_function(1, 4);
 echo "<br>";
 
-print_r(array_map(function($value) {
-    return $value * 2;
-}, $array));
-
-echo "<br>";
-echo "<br>";
-echo "<br>";
-$string = "Hej jag heter X";
-$exploded = explode("|", str_replace(" ", "| ", $string));
-print_r($exploded);
-echo "<br>";
+echo $second_function(1, 4);
 echo "<br>";
 
-$imploded = implode($exploded);
-print_r($imploded);
+echo $third_function(1, 4);
+echo "<br>";
